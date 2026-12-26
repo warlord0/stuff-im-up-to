@@ -1,6 +1,8 @@
 ---
 pubDatetime: 2026-12-25T16:00:00Z
 title: "The Changing Face of Infrastructure Engineering"
+heroImage: "/blog-media/2026/12/infrastructure-incident.webp"
+heroAlt: "An engineer watching three monitors showing Terraform, an AI CLI containing a security incident, and Ansible, with alerts above for $11,000 in unauthorised API usage."
 heroThumb: "/blog-media/2026/12/infra-ai-thumb.webp"
 tags:
   - "ai"
