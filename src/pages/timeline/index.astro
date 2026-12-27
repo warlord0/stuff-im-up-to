@@ -1,0 +1,287 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Main from "@/components/Main.astro";
+import Datetime from "@/components/Datetime.astro";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { postFilter } from "@/utils/postFilter";
+import config from "@/config";
+
+const posts = (await getCollection("posts"))
+  .filter(postFilter)
+  .sort((a, b) => +b.data.pubDatetime - +a.data.pubDatetime);
+
+// every year from first to last, so quiet years show as gaps in the chart
+const newest = posts[0].data.pubDatetime.getFullYear();
+const oldest = posts.at(-1)!.data.pubDatetime.getFullYear();
+const years = Array.from({ length: newest - oldest + 1 }, (_, i) => {
+  const year = oldest + i;
+  return {
+    year,
+    posts: posts.filter(p => p.data.pubDatetime.getFullYear() === year),
+  };
+});
+const most = Math.max(...years.map(y => y.posts.length));
+---
+
+<Layout title={`Timeline | ${config.site.title}`}>
+  <Header />
+  <Main
+    class="mt-8"
+    pageTitle="Timeline"
+    pageDesc={`${posts.length} posts, ${oldest} to ${newest}. Pick a bar to jump to that year.`}
+  >
+    <nav class="years" aria-label="Jump to year">
+      {
+        years.map((y, i) => (
+          <a
+            href={`#y${y.year}`}
+            title={`${y.year}: ${y.posts.length} posts`}
+            aria-label={`${y.year}: ${y.posts.length} posts`}
+            style={`--h:${y.posts.length / most};--i:${i}`}
+          >
+            <span>{String(y.year).slice(2)}</span>
+          </a>
+        ))
+      }
+    </nav>
+
+    <input
+      class="filter"
+      type="search"
+      placeholder="Filter by title…"
+      aria-label="Filter posts by title"
+      autocomplete="off"
+    />
+    <p class="matches" role="status"></p>
+
+    <div class="timeline">
+      {
+        [...years].reverse().map(
+          y =>
+            y.posts.length > 0 && (
+              <section id={`y${y.year}`}>
+                <h2>{y.year}</h2>
+                <ol>
+                  {y.posts.map(post => (
+                    <li>
+                      {post.data.heroThumb && (
+                        <img
+                          src={post.data.heroThumb}
+                          alt=""
+                          width="48"
+                          height="48"
+                          loading="lazy"
+                        />
+                      )}
+                      <div>
+                        <a
+                          href={getPostUrl(
+                            post.id,
+                            post.filePath,
+                            Astro.currentLocale
+                          )}
+                        >
+                          {post.data.title}
+                        </a>
+                        <Datetime pubDatetime={post.data.pubDatetime} />
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )
+        )
+      }
+    </div>
+  </Main>
+  <Footer />
+</Layout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const input = document.querySelector<HTMLInputElement>(".filter");
+    if (!input || input.dataset.bound) return;
+    input.dataset.bound = "true";
+    const status = document.querySelector(".matches")!;
+
+    const filter = () => {
+      // every word must appear somewhere in the title, in any order
+      const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let total = 0;
+      document.querySelectorAll<HTMLElement>(".timeline section").forEach(s => {
+        let shown = 0;
+        s.querySelectorAll("li").forEach(li => {
+          const title = li.querySelector("a")!.textContent!.toLowerCase();
+          li.hidden = !words.every(w => title.includes(w));
+          if (!li.hidden) shown++;
+        });
+        s.hidden = !shown;
+        total += shown;
+        // dim the chart's bar for a year with nothing to show
+        document
+          .querySelector(`.years a[href="#${s.id}"]`)
+          ?.classList.toggle("empty", !shown);
+      });
+      status.textContent = words.length
+        ? `${total} matching post${total === 1 ? "" : "s"}`
+        : "";
+    };
+    input.addEventListener("input", filter);
+    filter(); // the browser may restore a typed value on Back
+  });
+</script>
+
+<style>
+  .filter {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+
+    &:focus {
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 20px -6px var(--accent);
+    }
+  }
+  .matches {
+    min-height: 1.5rem;
+    margin-block: 0.25rem 0.5rem;
+    padding-inline: 1rem;
+    font-size: 0.85rem;
+    color: var(--muted-foreground);
+  }
+  .years a.empty {
+    opacity: 0.2;
+  }
+
+  .years {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 7rem;
+    margin-bottom: 2rem;
+
+    a {
+      flex: 1;
+      height: calc(var(--h) * 100%);
+      min-height: 3px;
+      position: relative;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(var(--highlight), var(--accent));
+      transform-origin: bottom;
+      animation: grow 0.6s calc(var(--i) * 50ms) both;
+      transition: filter 0.2s;
+
+      &:hover {
+        filter: brightness(1.35);
+      }
+    }
+    span {
+      position: absolute;
+      top: 100%;
+      width: 100%;
+      text-align: center;
+      font-size: 0.7rem;
+      opacity: 0.7;
+    }
+  }
+  @keyframes grow {
+    from {
+      scale: 1 0;
+    }
+  }
+
+  .timeline {
+    position: relative;
+    padding-inline-start: 2rem;
+    /* cards slide in from the right: don't let that widen the page */
+    overflow-x: clip;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 6px;
+      width: 2px;
+      background: linear-gradient(var(--accent), var(--highlight));
+    }
+    section {
+      scroll-margin-top: 1rem;
+    }
+    h2 {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      padding-block: 0.5rem;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: linear-gradient(var(--background) 70%, transparent);
+    }
+    li {
+      position: relative;
+      display: flex;
+      gap: 0.75rem;
+      margin-block: 0.75rem;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      background: var(--surface);
+      transition:
+        translate 0.2s,
+        border-color 0.2s;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: calc(-2rem + 1px);
+        top: 1.25rem;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--background);
+        border: 2px solid var(--highlight);
+      }
+      &:hover {
+        translate: 0.4rem 0;
+        border-color: var(--accent);
+      }
+    }
+    img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 0.375rem;
+    }
+    a {
+      font-weight: 500;
+      color: var(--accent);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .timeline li {
+      animation: slide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+  @keyframes slide {
+    from {
+      opacity: 0;
+      transform: translateX(3rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .years a,
+    .timeline li {
+      animation: none;
+    }
+  }
+</style>

@@ -4,6 +4,8 @@
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-surface: var(--surface);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
@@ -11,25 +13,29 @@
   --font-code: "Google Sans Code", monospace;
 }
 
-/* Light theme values */
+/* Harbour, from novel-codex: pale blue, steel-blue links, lavender-blue highlights */
 :root,
 [data-theme="light"] {
-  --background: #fdfdfd;
-  --foreground: #282728;
-  --accent: #0d9488;
+  --background: #e1f1ff;
+  --foreground: #293d4e;
+  --accent: #2a6898;
   --accent-foreground: #ffffff;
-  --muted: #e6e6e6;
-  --muted-foreground: #6b7280;
-  --border: #ece9e9;
+  --highlight: #4a5fa0;
+  --surface: #f3f9ff;
+  --muted: #cde3f5;
+  --muted-foreground: #4d6476;
+  --border: #b9d6ee;
 }
 
-/* Dark theme values */
+/* Harbour dark: deep navy, sea blue, buoy orange */
 [data-theme="dark"] {
-  --background: #212737;
-  --foreground: #eaedf3;
-  --accent: #2dd4bf;
-  --accent-foreground: #0f172a;
-  --muted: #343f60;
-  --muted-foreground: #afb9ca;
-  --border: #115e59;
+  --background: #152634;
+  --foreground: #e0e9f1;
+  --accent: #6dabdf;
+  --accent-foreground: #0a1723;
+  --highlight: #eca760;
+  --surface: #0a1723;
+  --muted: #1f3446;
+  --muted-foreground: #a3b7c8;
+  --border: #2b465e;
 }

@@ -1,0 +1,43 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getAssetPath } from "@/utils/withBase";
+import config from "@/config";
+
+const locale = Astro.currentLocale ?? config.site.lang;
+const pages = [
+  ["Home", ""],
+  ["Posts", "posts"],
+  ["Constellation", "tags"],
+  ["About", "about"],
+  ["Terminal", "terminal"],
+  ...(config.features.showArchives ? [["Timeline", "timeline"]] : []),
+].map(([title, path]) => ({
+  title,
+  url: getRelativeLocaleUrl(locale, path),
+}));
+---
+
+<dialog
+  id="palette"
+  aria-label="Command palette"
+  data-pages={JSON.stringify(pages)}
+  data-rss={getAssetPath("rss.xml")}
+  data-pagefind={getAssetPath("pagefind/pagefind.js")}
+>
+  <input
+    type="search"
+    role="combobox"
+    aria-expanded="true"
+    aria-controls="palette-list"
+    aria-label="Search posts and commands"
+    placeholder="Search posts, or jump somewhere…"
+    autocomplete="off"
+    spellcheck="false"
+  />
+  <ul id="palette-list" role="listbox"></ul>
+  <p class="palette-hint">↑↓ move · ↵ open · esc close</p>
+</dialog>
+
+<script>
+  import "@/scripts/palette";
+</script>

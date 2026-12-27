@@ -1,0 +1,99 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Main from "@/components/Main.astro";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import { getAssetPath } from "@/utils/withBase";
+import config from "@/config";
+
+const posts = getSortedPosts(await getCollection("posts")).map(post => {
+  const url = getPostUrl(post.id, post.filePath, Astro.currentLocale);
+  return {
+    slug: url.split("/").filter(Boolean).at(-1),
+    year: String(post.data.pubDatetime.getFullYear()),
+    date: post.data.pubDatetime.toISOString().slice(0, 10),
+    title: post.data.title,
+    tags: post.data.tags,
+    size: Buffer.byteLength(post.body ?? ""),
+    url,
+  };
+});
+---
+
+<Layout title={`Terminal | ${config.site.title}`}>
+  <Header />
+  <Main
+    class="mt-8"
+    pageTitle="Terminal"
+    pageDesc="Browse the blog like a filesystem. Type help to start; Tab completes."
+  >
+    <div
+      class="term"
+      data-posts={JSON.stringify(posts)}
+      data-owner={config.site.author.split(" ")[0].toLowerCase()}
+      data-pagefind={getAssetPath("pagefind/pagefind.js")}
+    >
+      <div class="out" role="log" aria-live="polite"></div>
+      <label>
+        <span class="prompt">~ $</span>
+        <input
+          type="text"
+          aria-label="Terminal command"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+        />
+      </label>
+    </div>
+  </Main>
+  <Footer />
+</Layout>
+
+<script>
+  import "@/scripts/terminal";
+</script>
+
+<style is:global>
+  .term {
+    height: 60dvh;
+    overflow-y: auto;
+    padding: 1rem;
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    box-shadow: 0 20px 60px -30px var(--accent);
+
+    .out > div {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      min-height: 1lh;
+    }
+    .out a {
+      color: var(--accent);
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+    label {
+      display: flex;
+      gap: 0.75ch;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      outline: none;
+      caret-color: var(--highlight);
+    }
+    .prompt {
+      color: var(--highlight);
+      white-space: nowrap;
+    }
+  }
+</style>

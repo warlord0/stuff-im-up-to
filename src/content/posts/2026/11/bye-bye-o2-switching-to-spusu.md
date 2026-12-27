@@ -2,7 +2,7 @@
 pubDatetime: 2026-11-02T20:00:00Z
 title: "Bye Bye, O2: Two Decades a Customer, Beaten by a £6.90 SIM"
 heroImage: "/blog-media/2026/11/o2-spusu-header.webp"
-heroThumb: "/blog-media/2026/11/o2-spusu-thumb.webp"
+heroThumb: "/blog-media/2026/11/o2-spusu-harbour-thumb.webp"
 tags:
   - "mobile"
   - "5g"
