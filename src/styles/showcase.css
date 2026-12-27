@@ -362,3 +362,33 @@ canvas.sky {
     padding-inline: 0 !important;
   }
 }
+
+/* ---- Post lists (posts and tag pages), in the timeline's card style ---- */
+.card-list > li {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  transition:
+    translate 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+
+  &:hover {
+    translate: 0.4rem 0;
+    border-color: var(--accent);
+    box-shadow: 0 12px 40px -22px var(--accent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-list > li {
+    transition: none;
+  }
+}
+/* a smaller thumb on phones leaves the text room to breathe */
+@media (width < 40rem) {
+  .card-list > li > img {
+    width: 4rem;
+    height: 4rem;
+  }
+}
