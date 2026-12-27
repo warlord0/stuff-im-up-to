@@ -55,6 +55,14 @@ export default function securityHeaders(): AstroIntegration {
   Content-Security-Policy: ${policy}
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# no-transform stops Cloudflare injecting its analytics script into pages.
+# Pages only (they all end in a slash), so asset caching is left alone.
+/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/*/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 `;
         // Cloudflare ignores any header line longer than 2000 characters
         const longest = Math.max(...headers.split("\n").map(l => l.length));
