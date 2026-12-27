@@ -1,0 +1,46 @@
+---
+import { getCollection } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getTagCounts } from "@/utils/getTagCounts";
+import { postFilter } from "@/utils/postFilter";
+import { slugifyStr } from "@/utils/slugify";
+import config from "@/config";
+
+const locale = Astro.currentLocale ?? config.site.lang;
+const posts = (await getCollection("posts")).filter(postFilter);
+
+// ponytail: top 70 tags only, so the sky stays readable and the O(n²) layout cheap
+const tags = getTagCounts(posts)
+  .sort((a, b) => b.count - a.count)
+  .slice(0, 70);
+const index = new Map(tags.map((t, i) => [t.tag, i]));
+
+const weights = new Map<string, number>();
+for (const post of posts) {
+  const ids = [...new Set(post.data.tags.map(t => index.get(slugifyStr(t))))]
+    .filter(i => i !== undefined)
+    .sort((a, b) => a - b);
+  ids.forEach((a, n) =>
+    ids.slice(n + 1).forEach(b => {
+      const key = `${a},${b}`;
+      weights.set(key, (weights.get(key) ?? 0) + 1);
+    })
+  );
+}
+
+const data = {
+  nodes: tags.map(t => ({
+    name: t.tagName,
+    count: t.count,
+    url: getRelativeLocaleUrl(locale, `tags/${t.tag}/`),
+  })),
+  edges: [...weights].map(([key, w]) => [...key.split(",").map(Number), w]),
+};
+---
+
+<canvas class="sky" data-graph={JSON.stringify(data)} aria-hidden="true"
+></canvas>
+
+<script>
+  import "@/scripts/constellation";
+</script>

@@ -1,0 +1,19 @@
+---
+type Props = { latest: { title: string; url: string }[] };
+const { latest } = Astro.props;
+---
+
+<div class="hero-fx">
+  <canvas aria-hidden="true"></canvas>
+  <slot />
+  <p class="terminal">
+    <span aria-hidden="true">$ latest&nbsp;</span>
+    <a href={latest[0]?.url} data-posts={JSON.stringify(latest)}
+      >{latest[0]?.title}</a
+    >
+  </p>
+</div>
+
+<script>
+  import "@/scripts/hero";
+</script>

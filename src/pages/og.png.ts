@@ -6,7 +6,7 @@ import { getFontPathByWeight } from "@/utils/getFontPathByWeight";
 import { getBrandIconDataUri } from "@/utils/getBrandIconDataUri";
 import config from "@/config";
 
-const ACCENT = "#0d9488";
+const ACCENT = "#2a6898";
 
 export const GET: APIRoute = async context => {
   const fonts = fontData["--font-google-sans-code"];

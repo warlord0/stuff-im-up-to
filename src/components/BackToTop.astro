@@ -1,0 +1,73 @@
+---
+import IconArrowUp from "@/assets/icons/IconArrowNarrowUp.svg";
+import { useTranslations } from "@/i18n";
+
+const label = useTranslations(Astro.currentLocale).post.backToTop;
+---
+
+<a class="to-top" href="#top" aria-label={label} title={label}>
+  <IconArrowUp aria-hidden="true" />
+</a>
+
+<script>
+  // Looks the button up each time, so it keeps working across page swaps
+  const update = () => {
+    const button = document.querySelector<HTMLElement>(".to-top");
+    if (!button) return;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    button.style.setProperty("--progress", `${(scrollY / total) * 100}%`);
+    button.classList.toggle("show", scrollY > 300);
+  };
+  document.addEventListener("scroll", update, { passive: true });
+  document.addEventListener("astro:page-load", update);
+</script>
+
+<style>
+  .to-top {
+    position: fixed;
+    inset: auto 1.25rem 1.25rem auto;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: 0 8px 24px -10px var(--accent);
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 1rem;
+    transition: 0.3s;
+
+    /* ring that fills as you read down the page */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--highlight) var(--progress, 0%),
+        var(--border) 0
+      );
+      mask: radial-gradient(
+        farthest-side,
+        #0000 calc(100% - 4px),
+        #000 calc(100% - 3px)
+      );
+    }
+    &.show {
+      opacity: 1;
+      visibility: visible;
+      translate: 0;
+    }
+    &:hover {
+      color: var(--highlight);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .to-top {
+      transition: none;
+    }
+  }
+</style>

@@ -5,6 +5,7 @@ import { resolveDefaultOgImagePath } from "@/utils/resolveDefaultOgImagePath";
 import { getAssetPath } from "@/utils/withBase";
 import { cleanMetaDescription } from "@/utils/cleanMetaDescription";
 import config from "@/config";
+import BackToTop from "@/components/BackToTop.astro";
 import "@/styles/global.css";
 
 type Props = {
@@ -95,19 +96,15 @@ const rssHref = getRelativeLocaleUrl(
     <link rel="icon" href={getAssetPath("favicon.ico")} />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Fonts: loaded non-render-blocking (preload, then swap to stylesheet on load) -->
+    <!-- Fonts: loaded non-render-blocking (as print CSS, swapped to all on load) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..700;1,400..700&family=Google+Sans+Code:ital,wght@0,300..700;1,300..700&display=swap"
-    />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..700;1,400..700&family=Google+Sans+Code:ital,wght@0,300..700;1,300..700&display=swap"
       media="print"
       onload="this.media='all'"
+      fetchpriority="high"
     />
     <noscript>
       <link
@@ -167,6 +164,7 @@ const rssHref = getRelativeLocaleUrl(
     class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"
   >
     <slot />
+    <BackToTop />
     <script>
       import "@/scripts/theme";
     </script>

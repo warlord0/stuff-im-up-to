@@ -6,3 +6,7 @@
 # /tags/pyhon/ was indexed by Bing at some point (typo, never existed as a
 # real tag on this site) - send it to the real tag instead of leaving it 404.
 /tags/pyhon/  /tags/python/  301
+
+# The archives page became the timeline.
+/archives /timeline/ 301
+/archives/ /timeline/ 301

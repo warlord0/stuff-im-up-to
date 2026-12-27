@@ -8,7 +8,7 @@ import { getPostSlug } from "@/utils/getPostPaths";
 import { getBrandIconDataUri } from "@/utils/getBrandIconDataUri";
 import config from "@/config";
 
-const ACCENT = "#0d9488";
+const ACCENT = "#2a6898";
 
 export async function getStaticPaths() {
   if (!config.features.dynamicOgImage) {

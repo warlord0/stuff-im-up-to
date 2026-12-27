@@ -6,12 +6,14 @@ import Datetime from "./Datetime.astro";
 
 type Props = {
   variant?: "h2" | "h3";
+  /** Use the wide header image rather than the square thumb */
+  large?: boolean;
 } & CollectionEntry<"posts">;
 
-const { variant: Heading = "h2", id, data, filePath } = Astro.props;
+const { variant: Heading = "h2", large, id, data, filePath } = Astro.props;
 
 const { title, description, heroImage, heroThumb, ...props } = data;
-const thumbSrc = heroThumb ?? heroImage;
+const thumbSrc = large ? (heroImage ?? heroThumb) : (heroThumb ?? heroImage);
 ---
 
 <li class="my-6 flex gap-4">
@@ -23,7 +25,8 @@ const thumbSrc = heroThumb ?? heroImage;
         width="96"
         height="96"
         loading="lazy"
-        class="border-border h-24 w-24 shrink-0 rounded border object-cover"
+        transition:name={`img-${toTransitionName(id)}`}
+        class="h-24 w-24 shrink-0 rounded-lg object-cover"
       />
     )
   }

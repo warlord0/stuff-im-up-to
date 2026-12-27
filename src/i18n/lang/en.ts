@@ -4,9 +4,9 @@ export default {
   nav: {
     home: "Home",
     posts: "Posts",
-    tags: "Tags",
+    tags: "Constellation",
     about: "About",
-    archives: "Archives",
+    archives: "Timeline",
     search: "Search",
   },
   post: {
@@ -42,8 +42,9 @@ export default {
     tagTitle: "Tag",
     tagDesc: "All the articles with the tag",
 
-    tagsTitle: "Tags",
-    tagsDesc: "All the tags used in posts.",
+    tagsTitle: "Constellation",
+    tagsDesc:
+      "Every tag I've used. Hover a star to light up its neighbours, drag to rearrange, click to read.",
 
     postsTitle: "Posts",
     postsDesc: "All the articles I've posted.",

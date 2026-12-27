@@ -12,7 +12,6 @@ import { toTransitionName } from "@/utils/toTransitionName";
 import EditPost from "./_components/EditPost.astro";
 import ShareLinks from "./_components/ShareLinks.astro";
 import BackButton from "./_components/BackButton.astro";
-import BackToTopButton from "./_components/BackToTopButton.astro";
 import AdjacentPostNav from "./_components/AdjacentPostNav.astro";
 import config from "@/config";
 
@@ -120,6 +119,7 @@ const ogImage = ogImageUrl
         <img
           src={heroImage}
           alt={heroAlt ?? title}
+          transition:name={`img-${toTransitionName(post.id)}`}
           class="mb-4 max-h-96 w-full rounded object-cover"
         />
       )
@@ -160,8 +160,6 @@ const ogImage = ogImageUrl
     <hr class="my-8 border-dashed" />
 
     <EditPost class="sm:hidden" {hideEditPost} {post} />
-
-    <BackToTopButton />
 
     <ul class="mt-4 mb-8 flex flex-wrap gap-4 sm:my-8">
       {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} size="sm" />)}

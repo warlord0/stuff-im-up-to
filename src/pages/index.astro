@@ -8,11 +8,11 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
+import Hero from "@/components/Hero.astro";
+import { getPostUrl } from "@/utils/getPostPaths";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
-
-const { posts: postsConfig } = config;
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
@@ -21,6 +21,10 @@ const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
+const latest = sortedPosts.slice(0, 6).map(({ id, data, filePath }) => ({
+  title: data.title,
+  url: getPostUrl(id, filePath, locale),
+}));
 const homePath = getRelativeLocaleUrl(locale, "");
 ---
 
@@ -33,37 +37,39 @@ const homePath = getRelativeLocaleUrl(locale, "");
     class="app-layout my-1"
   >
     <section id="hero" class="border-border border-b pt-8 pb-6">
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        Stuff I'm Up To
-      </h1>
-      <a
-        target="_blank"
-        href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
-        class="ms-2 inline-block"
-        aria-label="RSS Feed"
-        title="RSS Feed"
-      >
-        <IconRss
-          width={20}
-          height={20}
-          class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
-        />
-        <span class="sr-only">RSS Feed</span>
-      </a>
-
-      <p>
-        Technical ramblings and things I've discovered and don't want to
-        forget — mostly Debian/Linux-flavoured, always dated so you know how
-        stale the advice is, and ad-free.
-      </p>
-      <p class="mt-2">
-        <LinkButton
-          class="hover:text-accent underline underline-offset-4"
-          href={getRelativeLocaleUrl(locale, "about")}
+      <Hero latest={latest}>
+        <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
+          Stuff I'm Up To
+        </h1>
+        <a
+          target="_blank"
+          href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
+          class="ms-2 inline-block"
+          aria-label="RSS Feed"
+          title="RSS Feed"
         >
-          More about this site
-        </LinkButton>
-      </p>
+          <IconRss
+            width={20}
+            height={20}
+            class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
+          />
+          <span class="sr-only">RSS Feed</span>
+        </a>
+
+        <p>
+          Technical ramblings and things I've discovered and don't want to
+          forget — mostly Debian/Linux-flavoured, always dated so you know how
+          stale the advice is, and ad-free.
+        </p>
+        <p class="mt-2">
+          <LinkButton
+            class="hover:text-accent underline underline-offset-4"
+            href={getRelativeLocaleUrl(locale, "about")}
+          >
+            More about this site
+          </LinkButton>
+        </p>
+      </Hero>
     </section>
 
     {
@@ -93,9 +99,9 @@ const homePath = getRelativeLocaleUrl(locale, "");
           <h2 class="text-2xl font-semibold tracking-wide">
             {t.home.recentPosts}
           </h2>
-          <ul>
-            {recentPosts.slice(0, postsConfig.perIndex).map(data => (
-              <Card variant="h3" {...data} />
+          <ul class="showcase-grid">
+            {recentPosts.slice(0, 7).map((data, i) => (
+              <Card variant="h3" large={i === 0} {...data} />
             ))}
           </ul>
         </section>
@@ -113,6 +119,29 @@ const homePath = getRelativeLocaleUrl(locale, "");
 </Layout>
 
 <script>
+  // Cursor spotlight and tilt on the cards. Delegated, so it survives page swaps.
+  document.addEventListener("pointermove", e => {
+    const card = (e.target as HTMLElement).closest<HTMLElement>(
+      ".showcase-grid > li"
+    );
+    if (!card || e.pointerType !== "mouse") return;
+    const box = card.getBoundingClientRect();
+    const x = e.clientX - box.left;
+    const y = e.clientY - box.top;
+    card.style.setProperty("--x", `${x}px`);
+    card.style.setProperty("--y", `${y}px`);
+    card.style.setProperty("--rx", `${(0.5 - y / box.height) * 5}deg`);
+    card.style.setProperty("--ry", `${(x / box.width - 0.5) * 5}deg`);
+  });
+  document.addEventListener("pointerout", e => {
+    const card = (e.target as HTMLElement).closest<HTMLElement>(
+      ".showcase-grid > li"
+    );
+    if (!card || card.contains(e.relatedTarget as Node)) return;
+    card.style.removeProperty("--rx");
+    card.style.removeProperty("--ry");
+  });
+
   document.addEventListener("astro:page-load", () => {
     const indexLayout = (document.querySelector("#main-content") as HTMLElement)
       ?.dataset;

@@ -19,6 +19,7 @@ import {
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import config from "./astro-paper.config";
+import securityHeaders from "./src/integrations/security-headers";
 
 export default defineConfig({
   site: config.site.url,
@@ -26,8 +27,9 @@ export default defineConfig({
     mdx(),
     sitemap({
       filter: page =>
-        config.features?.showArchives !== false || !page.endsWith("/archives/"),
+        config.features?.showArchives !== false || !page.endsWith("/timeline/"),
     }),
+    securityHeaders(),
   ],
   i18n: {
     locales: ["en"],
@@ -64,6 +66,9 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    // Keep scripts in files. Inlined module scripts make the view-transition
+    // router load a data: URL, which the Content Security Policy blocks.
+    build: { assetsInlineLimit: 0 },
   },
   // Only used for dynamic OG image generation (Satori needs raw font file
   // bytes, not a CSS @font-face) -- the site itself loads fonts via plain

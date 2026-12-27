@@ -34,12 +34,49 @@ function reflect(): void {
     ?.setAttribute("content", bg);
 }
 
-function setup(): void {
-  reflect();
-  document.querySelector("#theme-btn")?.addEventListener("click", () => {
+// New theme sweeps out in a circle from the button
+function toggle(event: Event): void {
+  const flip = () => {
     themeValue = themeValue === LIGHT ? DARK : LIGHT;
     persist();
-  });
+  };
+  if (
+    !document.startViewTransition ||
+    matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+    return flip();
+
+  const root = document.documentElement;
+  const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  const radius = Math.hypot(
+    Math.max(x, innerWidth - x),
+    Math.max(y, innerHeight - y)
+  );
+  root.classList.add("theme-sweep");
+  const transition = document.startViewTransition(flip);
+  transition.ready.then(() =>
+    root.animate(
+      {
+        clipPath: [
+          `circle(0 at ${x}px ${y}px)`,
+          `circle(${radius}px at ${x}px ${y}px)`,
+        ],
+      },
+      {
+        duration: 600,
+        easing: "ease-in-out",
+        pseudoElement: "::view-transition-new(root)",
+      }
+    )
+  );
+  transition.finished.finally(() => root.classList.remove("theme-sweep"));
+}
+
+function setup(): void {
+  reflect();
+  document.querySelector("#theme-btn")?.addEventListener("click", toggle);
 }
 
 setup();
