@@ -15,7 +15,7 @@ Time for something new. I checked out some of the reviews of newer routers and s
 
 My needs were near Gigabit Wi-Fi to my PC located upstairs from an Access Point located downstairs. I say Access Point because the actual ISP router is located elsewhere and I wanted to leave that as is, with it handling the upnp, port forwarding and firewall stuff - the router here would be used as an Access Point.
 
-![](/blog-media/2019/03/20190313_162853_hdr-1.jpg)
+![](/blog-media/2019/03/20190313_162853_hdr-1.webp)
 
 Ubiquiti Amplifi
 

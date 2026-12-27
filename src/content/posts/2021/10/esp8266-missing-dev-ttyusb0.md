@@ -11,7 +11,7 @@ description: "I just soldered some headers onto my Wemos Lolin ESP8266, and my s
 ---
 I just soldered some headers onto my Wemos Lolin ESP8266, and my soldering skills aren't what they should be. Then I hooked it up to my Linux PC and tried to see if it worked as it should... nope.
 
-![](/blog-media/2021/10/esp8266_d1mini.png)
+![](/blog-media/2021/10/esp8266_d1mini.webp)
 
 Have I borked it with my dodgy soldering? Let's buy some more boards and see if they work. After plugging in a new one I felt better as I'd bought some pre-soldered units, and they did exactly the same thing.
 

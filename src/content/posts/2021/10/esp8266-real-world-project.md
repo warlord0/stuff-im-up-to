@@ -101,7 +101,7 @@ Gates monitor the position of the doors using a reed switch. If a door is opened
 
 First, I built this on a breadboard. I used the USB to give me the 5v required for the keypad logic and have both a 3.3v rail on one side of the breadboard and a 5v on the other. The 4 channel level shifter safely converts the 5v logic to 3.3v logic.
 
-![](/blog-media/2021/10/gate.png)
+![](/blog-media/2021/10/gate.webp)
 
 A bit of juggling is required o nthe usage of GPIO pins. Some pins will cause the ESP to fail to boot if they are pulled low. This had a useful side effect for the tamper switch. If the tamper switch is activated, then the ESP will fail to boot.
 

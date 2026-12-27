@@ -103,7 +103,7 @@ The only Laravel view I'm using right now is `dmarc/index.blade.php` to show the
 
 ### dmarc/index.blade.php
 
-![capture](/blog-media/2016/11/capture.png)
+![capture](/blog-media/2016/11/capture.webp)
 
 - HTML Content \* [dmarc-index-blade](/blog-media/2016/11/dmarc-index-blade.odt "dmarc-index-blade") (Wordpress seems to screw up posting this HTML so it's attached in an .odt file)
 

@@ -13,7 +13,7 @@ The Grafana dashboards are a really nice interactive display of metrics. What we
 
 I found some advice in how to grab shared output using date epochs. This enables me to dynamically specify a URL to grab a view from. But this still requires access to the web service. As our monitoring is only available internally, and we don't want to expose it to the customers, we need to find a way of taking snapshots of the graphs and presenting them independently of the Grafana server.
 
-![](/blog-media/2023/02/2023-02-14-12.05.57-hroot3-27e5838d1e71.png)
+![](/blog-media/2023/02/2023-02-14-12.05.57-hroot3-27e5838d1e71.webp)
 
 We have our PostgreSQL dashboard, but let's say I want to grab the "Average CPU Usage" graph from it. In the human world, I just grab it with a screenshot tool. I need to automate that.
 

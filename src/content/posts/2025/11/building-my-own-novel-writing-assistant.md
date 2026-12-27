@@ -20,7 +20,7 @@ description: "— and Teaching AI My Lore I’ve been developing an application 
 
 I’ve been developing an application to help with my novel writing. I wanted something that could track characters and chapters—not just where they appear, but also a full codex of style, tone, and continuity data across my story world.
 
-![Novel Codex - Chapters](/blog-media/2025/11/image.png)
+![Novel Codex - Chapters](/blog-media/2025/11/image.webp)
 
 ### The Stack: Familiar Tools, Simple Foundations
 
