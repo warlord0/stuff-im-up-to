@@ -13,7 +13,7 @@ Excellent note-taking app. Only calling a note-taking app seems to heavily under
 
 I first tried to use it as a native installation on Manjaro, but it seems to include electron and a huge amount of other dependencies. Instead, I went for the docker installation. Installed in seconds and up and running in no time. The best bit is it's also available to use in any web browser I can connect to my network with.
 
-![Trilium](/blog-media/2023/10/image.png)
+![Trilium](/blog-media/2023/10/image.webp)
 
 The docker compose is very simple and can be tweaked to suit ports and storage location as you like.
 

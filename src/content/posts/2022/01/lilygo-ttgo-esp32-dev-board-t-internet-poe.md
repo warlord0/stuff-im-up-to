@@ -17,7 +17,7 @@ This wasn't as straight forward, and I had to play with it some more. I'm not us
 
 I found the clue here: [https://github.com/Xinyuan-LilyGO/LilyGO-T-ETH-POE/blob/master/example/eth/eth.ino](https://github.com/Xinyuan-LilyGO/LilyGO-T-ETH-POE/blob/master/example/eth/eth.ino)
 
-![](/blog-media/2022/01/lilygo_t-internet-poe_v1.2.jpg)
+![](/blog-media/2022/01/lilygo_t-internet-poe_v1.2.webp)
 
 The github post showed that the setting used GPIO17
 

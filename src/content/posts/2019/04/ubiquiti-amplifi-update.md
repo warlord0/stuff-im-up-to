@@ -14,6 +14,6 @@ I convinced him to replace the extenders with two more of the Ubiquiti Mesh Poin
 
 Now we have a mesh covering both houses and gardens with great signals throughout. The setup couldn't have been easier. Just plug in the Mesh Points and then connect them to the SSID using a mobile phone.
 
-![](/blog-media/2019/04/amplifi-mesh-point-640px.jpg)
+![](/blog-media/2019/04/amplifi-mesh-point-640px.webp)
 
 Amplifi Mesh Point

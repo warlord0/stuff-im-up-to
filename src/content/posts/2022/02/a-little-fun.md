@@ -8,4 +8,4 @@ heroImage: "/blog-media/2022/02/robots.webp"
 heroThumb: "/blog-media/2022/02/robots-thumb.webp"
 description: "A Little Fun"
 ---
-![](/blog-media/2022/02/robots.jpg)
+![](/blog-media/2022/02/robots.webp)

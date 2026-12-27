@@ -32,7 +32,7 @@ That was until the sad day when I could not log in to the laptop. I could not ge
 
 A quick trawl of the net and I find I can buy a replacement keyboard for less than £10 delivered! A check of how hard it is to fit shows that you don't even need a screwdriver. It clips in. The next day, pop the old one out. Clip the cable in press the new keyboard down, and you honestly would not know it was not an original item.
 
-![](/blog-media/2024/01/image-1.png)
+![](/blog-media/2024/01/image-1.webp)
 
 ## Spirit of the Radio
 

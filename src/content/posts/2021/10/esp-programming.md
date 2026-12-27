@@ -19,7 +19,7 @@ When looking for the pin numbers to wire to, or in a configuration, DO NOT mix u
 
 Looking at the diagram you'll see pins on the board labelled D0, D1, D2, D3, etc. but also note they are not related to the GPIO*n* numbers they actually represent.
 
-![](/blog-media/2021/10/esp8266-12e-pinout-13.jpg)
+![](/blog-media/2021/10/esp8266-12e-pinout-13.webp)
 
 ## DHT Sensors are NOT the same
 

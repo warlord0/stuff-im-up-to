@@ -20,4 +20,4 @@ Once installed, I then visited the Tomcat webpage [http://myserver:8080/guacamol
 
 Whilst I probably won't use this on a desktop, I may install it on a server and use it as a gateway to other systems on the LAN.
 
-![](/blog-media/2022/11/desktop.png)
+![](/blog-media/2022/11/desktop.webp)
