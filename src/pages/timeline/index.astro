@@ -201,6 +201,9 @@ const most = Math.max(...years.map(y => y.posts.length));
     padding-inline-start: 2rem;
     /* cards slide in from the right: don't let that widen the page */
     overflow-x: clip;
+    /* room for the hover nudge inside the clip, without moving the cards */
+    padding-inline-end: 0.5rem;
+    margin-inline-end: -0.5rem;
 
     &::before {
       content: "";
